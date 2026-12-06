@@ -172,10 +172,13 @@ test('the editor saves, lists and restores versions in Mongo', async () => {
 
     const editor = await (await fetch(`${base}/events`, { headers: { cookie } })).text();
     const { version } = JSON.parse(editor.match(/id="editor-data">([\s\S]*?)<\/script>/)[1]);
-    const fields = { date: '2099-10-10', time: '', type: 'lecture', kicker: '', title: 'Via the editor', speaker: '', location: '', description: '', note: '' };
+    const fields = { date: '2099-10-10', time: '', type: 'lecture', kicker: '', title: 'Via the editor\nSecond line', speaker: '', location: '', description: '', note: '' };
+    assert.match(editor, /<textarea data-field="title"/);
+    const preview = await json('/events/preview', { items: [{ kind: 'event', fields, extra: [] }] });
+    assert.ok((await preview.json()).items[0].html.includes(fields.title));
     const saved = await json('/events', { version, items: [{ kind: 'event', fields, extra: [] }] });
     assert.equal(saved.status, 200);
-    assert.deepEqual(storage.loadEvents().events.map((e) => e.title), ['Via the editor']);
+    assert.deepEqual(storage.loadEvents().events.map((e) => e.title), [fields.title]);
 
     const pagesPage = await (await fetch(`${base}/pages`, { headers: { cookie } })).text();
     const pagesVersion = JSON.parse(pagesPage.match(/id="editor-data">([\s\S]*?)<\/script>/)[1]).version;

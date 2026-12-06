@@ -79,3 +79,9 @@ test('an empty programme is still a valid calendar', () => {
   assert.equal(events.length, 0);
   assert.equal(lines.at(-2), 'END:VCALENDAR');
 });
+
+test('adding title breaks preserves the calendar summary and UID', () => {
+  const event = { date: '2027-07-15', type: 'lecture', title: 'Agincourt? How it began' };
+  const before = buildCalendar([event], opts);
+  assert.equal(buildCalendar([{ ...event, title: 'Agincourt?\nHow it began' }], opts), before);
+});

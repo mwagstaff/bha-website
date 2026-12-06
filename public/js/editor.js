@@ -105,6 +105,17 @@ function showPreview(item) {
   }
 }
 
+// Older browsers ignore field-sizing. Measure only visible titles there.
+function fitTitle(input) {
+  if (CSS.supports('field-sizing', 'content')) return;
+  input.style.height = 'auto';
+  input.style.height = `${input.scrollHeight + input.offsetHeight - input.clientHeight}px`;
+}
+
+window.addEventListener('resize', () => {
+  root.querySelectorAll('.ecard--open [data-field="title"]').forEach(fitTitle);
+});
+
 function eventCard(item) {
   const el = tplEvent.content.firstElementChild.cloneNode(true);
   item.el = el;
@@ -120,6 +131,7 @@ function eventCard(item) {
     input.value = item.fields[field] || '';
     if (field === 'type' && !input.value) input.value = 'lecture';
     input.addEventListener('input', () => {
+      if (field === 'title') fitTitle(input);
       item.fields[field] = input.value;
       changed(item);
     });
@@ -160,6 +172,7 @@ function setOpen(item, open) {
   const form = item.el.querySelector('[data-form]');
   const btn = item.el.querySelector('[data-action="edit"]');
   form.hidden = !open;
+  if (open) fitTitle(form.querySelector('[data-field="title"]'));
   btn.setAttribute('aria-expanded', String(open));
   btn.textContent = open ? 'Close' : 'Edit';
   item.el.classList.toggle('ecard--open', open);

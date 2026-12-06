@@ -78,3 +78,12 @@ test('fields read the way a person would write them', () => {
   assert.equal(readable('note', 'Book <a href="https://x.org">here</a>'), 'Book here (https://x.org)');
   assert.equal(readable('time', ''), '');
 });
+
+test('history shows a title break as one edit even on a shared date', () => {
+  const other = ev({ date: '2027-07-15', title: 'Another talk' });
+  const d = diffEvents([other, { ...other, title: 'First\nSecond' }], [other, { ...other, title: 'First Second' }]);
+  assert.equal(d.changed.length, 1);
+  const { parts } = d.changed[0].changes[0];
+  assert.equal(text(parts, 'removed'), 'First\nSecond');
+  assert.equal(text(parts, 'added'), 'First Second');
+});

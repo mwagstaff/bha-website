@@ -287,7 +287,7 @@ p { margin: 0 0 1em; }
 .event__body { padding: 18px 22px 20px; min-width: 0; }
 .event__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .88rem; color: var(--muted); margin-bottom: 8px; }
 .event__kicker { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
-.event__title { font-size: 1.45rem; margin: 0 0 6px; }
+.event__title { white-space: pre-line; overflow-wrap: anywhere; font-size: 1.45rem; margin: 0 0 6px; }
 .event__speaker { font-weight: 600; color: var(--ink-2); margin: 0; }
 .event__location { font-style: italic; margin: 2px 0 0; color: var(--ink-2); }
 .event__desc { margin: 10px 0 0; color: var(--ink-2); font-size: .98rem; }
@@ -499,6 +499,7 @@ p { margin: 0 0 1em; }
   font: inherit; font-size: 1.05rem;
 }
 .ecard .field textarea { resize: vertical; line-height: 1.5; }
+.ecard .field textarea[data-field="title"] { field-sizing: content; min-height: calc(3em + 22px); }
 .ecard--raw .field textarea { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 1rem; margin-top: 12px; }
 .ecard .field input:focus, .ecard .field select:focus, .ecard .field textarea:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 25%, transparent); }
 .ecard__form-actions { margin-top: 14px; display: flex; justify-content: flex-end; }
@@ -614,6 +615,7 @@ p { margin: 0 0 1em; }
 .vevent--removed { border-left-color: var(--diff-del-ink); background: var(--diff-del-bg); }
 .vevent--changed { border-left-color: var(--brass); }
 .vevent__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; font-size: 1.05rem; }
+.vevent__head strong, .vevent .vfields dd, .vevent .vchange__col p { white-space: pre-line; }
 .vevent__date { color: var(--muted); }
 .vbadge { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; }
 .vbadge--added { background: var(--diff-add-ink); }

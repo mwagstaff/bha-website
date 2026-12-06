@@ -178,3 +178,21 @@ test('checkItem explains what a card is missing', async () => {
   assert.equal(ok.event.type, 'social');
   assert.deepEqual(ok.problems, []);
 });
+
+test('title breaks survive preview, save and reopening, even before labels and blank lines', async () => {
+  const { checkItem, itemsToText, parseToItems } = await import('../lib/events.js');
+  const item = { kind: 'event', fields: {
+    date: '2027-07-15', type: 'lecture', title: 'A question?  \r\n How it began\n\nDate: 1415\n#1\n---', speaker: 'Anne Curry',
+  } };
+  const expected = 'A question?\nHow it began\n\nDate: 1415\n#1\n---';
+  assert.equal(checkItem(item).event.title, expected);
+  const text = itemsToText([item]);
+  const { events, problems } = parseEvents(text);
+  assert.deepEqual(problems, []);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].title, expected);
+  assert.equal(events[0].speaker, 'Anne Curry');
+  const reopened = parseToItems(text);
+  assert.equal(reopened[0].fields.title, expected);
+  assert.equal(itemsToText(reopened), text);
+});
