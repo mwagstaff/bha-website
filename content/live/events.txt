@@ -115,12 +115,18 @@ Type: Lecture
 Title: The People of 1381
 Speaker: Dr. Helen Lacey
 
-Date: 21/07/2027
+Date: 14/07/2027
 Time: 14:30
 Type: Social
 Title: HA Branch 80th Anniversary Afternoon Tea
 Location: The Bromley Court Hotel, Bromley
 Note: Pre-booking by 7 July essential.
+
+Date: 15/07/2027
+Time: 19:30
+Type: Lecture
+Title: Who were the 'happy few' at the Battle of Agincourt? How the Medieval Soldier Database was created and what it can tell us
+Speaker: Professor Anne Curry
 
 Date: 16/09/2027
 Time: 19:00
@@ -148,3 +154,9 @@ Type: Lecture
 Title: The Social History of Psychiatric Patients at the beginning of the Twentieth Century
 Speaker: Ms Sarah Jayne
 Note: The meeting will begin with light Christmas refreshments.
+
+Date: 20/01/2028
+Time: 19:30
+Type: Lecture
+Title: William Camden
+Speaker: Mrs. Angela Hatton
