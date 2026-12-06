@@ -125,7 +125,8 @@ Note: Pre-booking by 7 July essential.
 Date: 15/07/2027
 Time: 19:30
 Type: Lecture
-Title: Who were the 'happy few' at the Battle of Agincourt? How the Medieval Soldier Database was created and what it can tell us
+Title: Who were the 'happy few' at the Battle of Agincourt?
+Title line: How the Medieval Soldier Database was created and what it can tell us
 Speaker: Professor Anne Curry
 
 Date: 16/09/2027
